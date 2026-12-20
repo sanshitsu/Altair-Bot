@@ -5,7 +5,7 @@ All notable changes to the **Altair** ecosystem are documented here.
 ## [2.1.0] — Public Open-Source Release
 
 ### Added
-- **Multimodal Creative QC & Brand Validation:** Automated CIEDE2000 color palette verification, reference logo attachment, typography/layout review, and unlimited-size media processing (auto-resizing + Gemini Files API for videos).
+- **Multimedia Creative QC & Brand Validation:** Automated CIEDE2000 color palette verification, reference logo attachment, typography/layout review, and unlimited-size media processing (auto-resizing + Gemini Files API for videos).
 - **Multi-Provider LLM Engine:** Auto-detection and cross-provider failover across Google AI Studio (`gemini`), Groq (`groq`), OpenRouter (`openrouter`), and OpenAI-compatible endpoints with per-(key, model) rate-limit cooldowns.
 - **Design Ticketing & Local Python Intent Router:** Fast local intent classification (`python/intent_router.py`), cross-channel attachment forwarding, and role-gated thread workflow buttons.
 - **Autonomous Code & AI Media Tools:** `/kode` standalone code/game file attachment generator, multi-provider image generation (`buat_gambar`), web/image search (`cari_gambar`), and curated Altair + anime Tenor GIFs (`/gif`).

@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./docs/images/hero-banner.jpg" alt="Altair — Multimodal Creative QC, Task & Team Productivity Discord Bot" width="100%" />
+  <img src="./docs/images/hero-banner.jpg" alt="Altair — Multimedia Creative QC, Task & Team Productivity Discord Bot" width="100%" />
 </p>
 
 <h1 align="center">Altair</h1>
 
 <p align="center">
-  <strong>Multimodal Creative QC, Brand Validation, Task Ticketing, D2D Reporting &amp; Plane Sync Discord Bot + Electron Desktop Companions</strong>
+  <strong>Multimedia Creative QC, Brand Validation, Task Ticketing, D2D Reporting &amp; Plane Sync Discord Bot + Electron Desktop Companions</strong>
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@
 
 | Component | Path | Description |
 |---|---|---|
-| **Altair Core Bot** | [`src/`](./src) & [`python/`](./python) | Main Discord bot with slash commands, `@mention` conversations, multimodal QC, task ticketing, D2D reporting, Plane sync, and scheduled reminders. |
+| **Altair Core Bot** | [`src/`](./src) & [`python/`](./python) | Main Discord bot with slash commands, `@mention` conversations, multimedia QC, task ticketing, D2D reporting, Plane sync, and scheduled reminders. |
 | **Altair Launcher** | [`altair-launcher/`](./altair-launcher) | Windows Electron desktop control panel with live bot lifecycle controls, embedded ConPTY terminal (`node-pty` + `xterm.js`), API key/model switcher, local rate-limit tracker, announcement drafter, reminder scheduler, and D2D monitor. |
 | **D2D Member Launcher & LAN Hub** | [`d2d-client/`](./d2d-client) | Lightweight standalone Electron client for team members to manage daily D2D tasks, sync bidirectionally with Plane, authenticate via Discord DM OTP (RBAC), and receive live LAN/Tailscale OTA updates—without needing the bot token or AI API keys. |
 
@@ -48,7 +48,7 @@
 
 ## Key Features
 
-### 1. Creative QC & Multimodal Media Analysis
+### 1. Creative QC & Multimedia Media Analysis
 - **Image & Video Inspection:** Reviews typography/typos, visual hierarchy, contrast, safe zones, composition, and brief compliance across single or multi-slide uploads.
 - **No Artificial File Size Cap:** Large images are automatically resized (JPEG 2560px → 896px) to fit inline model budgets while reporting original dimensions; images >64 MB stream to disk. Videos use inline payloads for small clips or the **Gemini Files API** for larger files, with MP4/MOV duration parsed directly from `mvhd` atoms.
 - **Unsupported Raw File Detection:** Detects `.PSD`, `.PSB`, `.AI`, and `.FIG` uploads and prompts designers to export raster previews for visual inspection.
