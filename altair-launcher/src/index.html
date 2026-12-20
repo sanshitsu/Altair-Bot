@@ -1,0 +1,319 @@
+<!-- Antarmuka Altair Launcher; renderer.js menangani aksi, ikon dimuat dari assets. -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altair Launcher</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-panel">
+        <div class="side-heading">
+          <div><span class="eyebrow">ALTAIR</span><strong data-i18n="appTitle">Altair Control</strong></div>
+          <div class="side-heading-actions"><button class="icon-button" id="add-model" data-tip="addModel" data-i18n-aria="addModel" aria-label="Add model"><svg><use href="../assets/icons.svg#plus"/></svg></button></div>
+        </div>
+        <label class="search-box"><svg><use href="../assets/icons.svg#search"/></svg><input id="menu-search" data-i18n-placeholder="search" placeholder="Cari menu..."><kbd>Ctrl K</kbd></label>
+        <div class="side-list">
+          <span class="side-caption" data-i18n="menu">Navigasi</span>
+          <button class="side-link selected" data-page="dashboard"><svg><use href="../assets/icons.svg#grid"/></svg><span data-i18n="dashboard">Dashboard</span><span class="side-count">01</span></button>
+          <button class="side-link" data-page="terminal"><svg><use href="../assets/icons.svg#terminal"/></svg><span data-i18n="terminal">Terminal</span><span class="side-count">02</span></button>
+          <details class="nav-dropdown">
+            <summary class="side-link bot-control-toggle"><svg><use href="../assets/icons.svg#play"/></svg><span data-i18n="botControl">Kontrol Bot</span><svg class="nav-chevron"><use href="../assets/icons.svg#chevron"/></svg></summary>
+            <button class="side-link sub-link" data-action="start"><span class="dot"></span><span data-i18n="start">Start</span></button>
+            <button class="side-link sub-link" data-action="restart"><span class="dot"></span><span data-i18n="restart">Restart</span></button>
+            <button class="side-link sub-link" data-action="stop"><span class="dot"></span><span data-i18n="stop">Stop</span></button>
+            <button class="side-link sub-link" data-action="dev"><span class="dot"></span><span data-i18n="dev">Dev</span></button>
+          </details>
+          <button class="side-link" data-page="apiModel"><svg><use href="../assets/icons.svg#key"/></svg><span data-i18n="apiModel">API & Model</span><span class="side-count">03</span></button>
+          <button class="side-link" data-page="rateLimit"><svg><use href="../assets/icons.svg#gauge"/></svg><span data-i18n="rateLimit">Rate Limit</span><span class="side-count">04</span></button>
+          <button class="side-link" data-page="d2d"><svg><use href="../assets/icons.svg#grid"/></svg><span data-i18n="d2d">D2D</span><span class="side-count d2d-nav-badge" id="d2d-nav-badge" hidden>0</span></button>
+          <button class="side-link" data-page="reminders"><svg><use href="../assets/icons.svg#clock"/></svg><span data-i18n="reminders">Pengingat</span></button>
+          <button class="side-link" data-page="announcements"><svg><use href="../assets/icons.svg#megaphone"/></svg><span data-i18n="announcements">Pengumuman</span></button>
+          <button class="side-link" data-page="logs"><svg><use href="../assets/icons.svg#terminal"/></svg><span data-i18n="logs">Log</span></button>
+          <button class="side-link" data-page="settings"><svg><use href="../assets/icons.svg#settings"/></svg><span data-i18n="settings">Pengaturan</span></button>
+        </div>
+        <div class="side-footer">
+          <span class="online-pip"></span><div><b data-i18n="statusTitle">Status bot</b><small id="sidebar-status" data-i18n="stopped">Berhenti</small></div>
+          <button class="icon-button" id="folder-shortcut" data-tip="openFolder" data-i18n-aria="openFolder" aria-label="Open bot folder"><svg><use href="../assets/icons.svg#folder"/></svg></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span data-i18n="appTitle">Altair Control</span><svg><use href="../assets/icons.svg#chevron"/></svg><strong id="page-title" data-i18n="dashboard">Dashboard</strong></div>
+          <div class="top-actions">
+            <button class="status-chip model-chip" id="top-model-chip" type="button" data-navigate="apiModel"><svg><use href="../assets/icons.svg#key"/></svg><span id="top-provider-badge">GEMINI</span><span class="status-divider"></span><span id="top-model-badge" class="truncate">—</span></button>
+            <div class="status-chip" id="status-chip"><span class="status-dot"></span><span id="top-status" data-i18n="stopped">Berhenti</span><span class="status-divider"></span><svg><use href="../assets/icons.svg#clock"/></svg><span id="uptime">00:00:00</span></div>
+            <div class="language-switch" role="group" data-i18n-aria="language" aria-label="Language"><button data-lang="id" class="selected">ID</button><span></span><button data-lang="en">EN</button></div>
+            <button class="avatar" id="open-settings" data-i18n-aria="settings" aria-label="Pengaturan"><svg><use href="../assets/icons.svg#settings"/></svg></button>
+          </div>
+        </header>
+
+        <div class="page-scroll">
+          <section class="page active" id="page-dashboard">
+            <div class="page-heading"><div><p class="eyebrow" data-i18n="overview">Ringkasan</p><h1 data-i18n="botControl">Kontrol Bot</h1><p class="muted" data-i18n="startDescription">Jalankan bot dengan mode aktif</p></div><div class="page-meta"><span class="status-label" id="dashboard-status" data-i18n="stopped">Berhenti</span><span class="mode-label" id="mode-label">—</span></div></div>
+            <div class="action-grid">
+              <button class="action-card" data-action="start" data-i18n-title="start" title="Start">
+                <span class="action-icon"><svg><use href="../assets/icons.svg#play"/></svg></span><span class="action-title" data-i18n="start">Start</span><span class="action-description" data-i18n="startDescription">Jalankan bot dengan mode aktif</span><span class="card-arrow"><svg><use href="../assets/icons.svg#chevron"/></svg></span>
+              </button>
+              <button class="action-card restart-card" data-action="restart" data-i18n-title="restart" title="Restart">
+                <span class="action-icon"><svg><use href="../assets/icons.svg#refresh"/></svg></span><span class="action-title" data-i18n="restart">Restart</span><span class="action-description" data-i18n="restartDescription">Mulai ulang bot dengan bersih</span><span class="card-arrow"><svg><use href="../assets/icons.svg#chevron"/></svg></span>
+              </button>
+              <button class="action-card" data-action="stop" data-i18n-title="stop" title="Stop">
+                <span class="action-icon"><svg><use href="../assets/icons.svg#stop"/></svg></span><span class="action-title" data-i18n="stop">Stop</span><span class="action-description" data-i18n="stopDescription">Hentikan bot dengan aman</span><span class="card-arrow"><svg><use href="../assets/icons.svg#chevron"/></svg></span>
+              </button>
+              <button class="action-card dev-card" data-action="dev" data-i18n-title="dev" title="Dev">
+                <span class="action-icon"><svg><use href="../assets/icons.svg#code"/></svg></span><span class="action-title" data-i18n="dev">Dev</span><span class="action-description" data-i18n="devDescription">Jalankan bot dengan mode watch</span><span class="card-arrow"><svg><use href="../assets/icons.svg#chevron"/></svg></span>
+              </button>
+              <button class="action-card quiet-card" data-action="close" data-i18n-title="closeMenu" title="Close Launcher">
+                <span class="action-icon"><svg><use href="../assets/icons.svg#close"/></svg></span><span class="action-title" data-i18n="closeMenu">Tutup Menu</span><span class="action-description" data-i18n="closeDescription">Tutup Altair Launcher</span><span class="card-arrow"><svg><use href="../assets/icons.svg#chevron"/></svg></span>
+              </button>
+            </div>
+            <div class="summary-grid">
+              <article class="panel summary-card"><span class="panel-label" data-i18n="status">Status</span><strong id="summary-status" data-i18n="stopped">Berhenti</strong><small><span data-i18n="uptime">Uptime</span> · <span id="summary-uptime">00:00:00</span></small></article>
+              <article class="panel summary-card"><span class="panel-label" data-i18n="mode">Mode</span><strong id="summary-mode">—</strong><small data-i18n="ready">Siap</small></article>
+              <article class="panel summary-card"><span class="panel-label" data-i18n="activeModel">Model aktif</span><strong class="truncate" id="summary-model">—</strong><small id="summary-provider" data-i18n="modelTable">Model AI</small></article>
+              <article class="panel summary-card"><span class="panel-label" data-i18n="apiKey">API Key</span><strong class="truncate mono" id="summary-key">••••••••</strong><small data-i18n="maskedKey">Key tersamarkan</small></article>
+            </div>
+            <div class="panel live-log-panel">
+              <div class="panel-heading"><div><h2 data-i18n="liveLog">Log Langsung</h2><p data-i18n="recentActivity">Aktivitas terbaru</p></div><button class="text-button" data-navigate="logs" data-i18n="logs">Log</button></div>
+              <div class="log-list compact-log" id="dashboard-logs"></div>
+            </div>
+          </section>
+
+          <section class="page" id="page-terminal">
+            <div class="page-heading terminal-page-heading">
+              <div>
+                <p class="eyebrow" data-i18n="terminalSection">ALTAIR / TERMINAL</p>
+                <h1 data-i18n="terminal">Terminal</h1>
+                <p class="muted" data-i18n="terminalSubtitle">Jalankan Google Antigravity CLI (agy) dan shell interaktif langsung dari launcher.</p>
+              </div>
+              <div class="terminal-header-status">
+                <div class="status-chip terminal-agy-chip" id="terminal-agy-chip">
+                  <span class="status-dot"></span>
+                  <span id="terminal-agy-status-text" data-i18n="terminalCheckingAgy">Memeriksa agy...</span>
+                </div>
+                <button class="icon-button" id="terminal-refresh-status" type="button" data-tip="terminalRefreshStatus" data-i18n-aria="terminalRefreshStatus" aria-label="Perbarui deteksi agy"><svg><use href="../assets/icons.svg#refresh"/></svg></button>
+              </div>
+            </div>
+
+            <p class="terminal-error" id="terminal-error" role="alert" hidden></p>
+
+            <div class="terminal-agy-banner" id="terminal-agy-banner" hidden>
+              <div class="terminal-agy-banner-copy">
+                <strong data-i18n="terminalAgyBannerTitle">Google Antigravity CLI (agy) belum terdeteksi</strong>
+                <p data-i18n="terminalAgyBannerHelp">Pasang Antigravity CLI secara manual lalu klik tombol muat ulang. Launcher tidak menjalankan installer secara otomatis dan tidak membaca token login Anda.</p>
+              </div>
+              <div class="terminal-agy-banner-actions">
+                <code id="terminal-agy-install-cmd">winget install Google.AntigravityCLI</code>
+                <button class="button secondary small" id="terminal-agy-copy-cmd" type="button" data-i18n="copy">Salin</button>
+                <button class="button secondary small" id="terminal-agy-docs" type="button" data-i18n="terminalAgyDocs">Panduan CLI</button>
+              </div>
+            </div>
+
+            <article class="panel terminal-panel">
+              <div class="terminal-toolbar">
+                <div class="terminal-toolbar-group">
+                  <button class="button primary small" id="terminal-launch-agy" type="button" data-i18n="terminalLaunchAgy">Jalankan Antigravity (agy)</button>
+                  <select id="terminal-agy-model-select" class="terminal-agy-model-select" data-i18n-aria="terminalAgyModel" data-i18n-title="terminalAgyModelTip" aria-label="Model AI Antigravity" title="Pilih model AI untuk sesi Antigravity CLI (agy)"></select>
+                  <label class="terminal-auto-allow" data-i18n-title="terminalAgyAutoAllowTip" title="Jalankan agy dengan --dangerously-skip-permissions"><input id="terminal-agy-auto-allow" type="checkbox" checked><span data-i18n="terminalAgyAutoAllow">Auto-allow</span></label>
+                  <select id="terminal-profile-select" data-i18n-aria="terminalShellProfile" aria-label="Profil shell"></select>
+                  <button class="button secondary small" id="terminal-new-shell" type="button" data-i18n="terminalNewShell">Shell baru</button>
+                  <button class="button secondary small terminal-cwd-button" id="terminal-cwd-btn" type="button">
+                    <svg><use href="../assets/icons.svg#folder"/></svg>
+                    <span id="terminal-cwd-label">—</span>
+                  </button>
+                  <button class="icon-button terminal-icon-sm" id="terminal-cwd-reset" type="button" data-tip="terminalCwdReset" data-i18n-aria="terminalCwdReset" aria-label="Reset folder kerja" hidden><svg><use href="../assets/icons.svg#refresh"/></svg></button>
+                </div>
+                <div class="terminal-toolbar-group terminal-toolbar-right">
+                  <div class="terminal-font-controls" role="group" data-i18n-aria="terminalFontSize" aria-label="Ukuran font terminal">
+                    <button class="icon-button terminal-icon-sm" id="terminal-font-dec" type="button" data-tip="terminalFontDecrease" data-i18n-aria="terminalFontDecrease" aria-label="Perkecil font">A-</button>
+                    <span id="terminal-font-label">13px</span>
+                    <button class="icon-button terminal-icon-sm" id="terminal-font-inc" type="button" data-tip="terminalFontIncrease" data-i18n-aria="terminalFontIncrease" aria-label="Perbesar font">A+</button>
+                  </div>
+                  <button class="icon-button terminal-icon-sm" id="terminal-search-toggle" type="button" data-tip="terminalFind" data-i18n-aria="terminalFind" aria-label="Cari di terminal"><svg><use href="../assets/icons.svg#search"/></svg></button>
+                  <button class="button secondary small" id="terminal-clear" type="button" data-i18n="clear">Bersihkan</button>
+                  <button class="icon-button terminal-icon-sm" id="terminal-maximize" type="button" data-tip="terminalToggleMaximize" data-i18n-aria="terminalToggleMaximize" aria-label="Perluas terminal"><svg><use href="../assets/icons.svg#maximize"/></svg></button>
+                </div>
+              </div>
+
+              <div class="terminal-search-bar" id="terminal-search-bar" hidden>
+                <input id="terminal-search-input" type="search" data-i18n-placeholder="terminalSearchPlaceholder" placeholder="Cari di terminal...">
+                <button class="button secondary small" id="terminal-find-prev" type="button" data-i18n="terminalFindPrev">Sebelumnya</button>
+                <button class="button secondary small" id="terminal-find-next" type="button" data-i18n="terminalFindNext">Berikutnya</button>
+                <button class="icon-button terminal-icon-sm" id="terminal-search-close" type="button" data-i18n-aria="close" aria-label="Tutup">×</button>
+              </div>
+
+              <div class="terminal-tabs-bar" id="terminal-tabs-bar" hidden>
+                <div class="terminal-tabs-list" id="terminal-tabs-list" role="tablist"></div>
+                <button class="text-button terminal-close-all" id="terminal-close-all" type="button" data-i18n="terminalCloseAll" hidden>Tutup semua</button>
+              </div>
+
+              <div class="terminal-stage">
+                <div class="terminal-empty" id="terminal-empty">
+                  <span class="terminal-empty-icon"><svg><use href="../assets/icons.svg#terminal"/></svg></span>
+                  <h2 data-i18n="terminalEmptyTitle">Terminal Interaktif (PTY)</h2>
+                  <p data-i18n="terminalEmptySubtitle">Buka sesi Antigravity CLI (agy) atau shell Windows langsung di sini dengan dukungan penuh warna, TUI interaktif, dan resize otomatis.</p>
+                  <div class="terminal-empty-actions">
+                    <button class="button primary" id="terminal-empty-launch-agy" type="button" data-i18n="terminalLaunchAgy">Jalankan Antigravity (agy)</button>
+                    <button class="button secondary" id="terminal-empty-launch-shell" type="button" data-i18n="terminalOpenShell">Buka Shell</button>
+                  </div>
+                  <div class="terminal-empty-meta">
+                    <span data-i18n="terminalWorkingDir">Folder kerja</span>
+                    <code id="terminal-empty-cwd">—</code>
+                  </div>
+                  <small class="muted" data-i18n="terminalShortcutHint">Ctrl+Shift+C/V atau Ctrl+V untuk salin/tempel · Ctrl+C untuk interrupt · Ctrl+Shift+F untuk cari</small>
+                </div>
+                <div class="terminal-panes" id="terminal-panes" hidden></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="page" id="page-apiModel">
+            <div class="page-heading"><div><p class="eyebrow" data-i18n="configuration">ALTAIR / CONFIGURATION</p><h1 data-i18n="apiTitle">API & Model</h1><p class="muted" data-i18n="apiSubtitle">Kelola kredensial AI dan model yang digunakan bot.</p></div></div>
+            <div class="mismatch-banner" id="provider-mismatch-banner" role="alert" hidden>
+              <span data-i18n="providerMismatchWarning">Format API key terdeteksi milik provider berbeda. Sinkronkan agar bot tidak error.</span>
+              <button class="button primary small" id="sync-provider-btn" type="button" data-i18n="providerSyncNow">Sinkronkan Provider</button>
+            </div>
+            <article class="panel api-key-panel">
+              <div class="api-symbol"><svg><use href="../assets/icons.svg#key"/></svg></div>
+              <div class="api-copy"><h2 data-i18n="apiKey">API Key</h2><p data-i18n="maskedKey">Key tersamarkan</p><code id="api-key-value">••••••••••••</code><small class="credential-meta" id="api-key-meta"></small></div>
+              <label class="api-key-selector"><span data-i18n="activeApiKey">API Key aktif</span><select id="api-key-select" data-i18n-aria="activeApiKey" aria-label="API Key aktif"></select></label>
+              <div class="api-buttons"><button class="icon-button" id="reveal-key" data-tip="showKey" data-i18n-aria="showKey" aria-label="Reveal API key"><svg><use href="../assets/icons.svg#eye"/></svg></button><button class="icon-button" id="copy-key" data-tip="copy" data-i18n-aria="copy" aria-label="Copy API key"><svg><use href="../assets/icons.svg#copy"/></svg></button><button class="button secondary" id="change-key" data-i18n="change">Ubah</button><button class="button primary" id="test-key" data-i18n="testKey">Test Key</button><button class="button secondary" id="open-google-ai-studio" data-i18n="openGoogleAiStudio">Google AI Studio</button></div>
+            </article>
+            <article class="panel api-key-panel">
+              <div class="api-symbol"><svg><use href="../assets/icons.svg#key"/></svg></div>
+              <div class="api-copy"><h2 data-i18n="discordToken">Discord Token</h2><p data-i18n="discordTokenHelp">Token dibaca dari DISCORD_TOKEN di .env.</p><code id="discord-token-value">••••••••••••</code></div>
+              <div class="api-buttons"><button class="icon-button" id="reveal-discord-token" data-tip="showToken" data-i18n-aria="showToken" aria-label="Reveal Discord token"><svg><use href="../assets/icons.svg#eye"/></svg></button><button class="icon-button" id="copy-discord-token" data-tip="copy" data-i18n-aria="copy" aria-label="Copy Discord token"><svg><use href="../assets/icons.svg#copy"/></svg></button></div>
+            </article>
+            <article class="panel model-panel">
+              <div class="panel-heading"><div><h2 data-i18n="modelTable">Model AI</h2><p data-i18n="limitsNote">Batas kuota adalah placeholder.</p></div><div class="model-picker-group"><label class="model-picker"><span data-i18n="providerSelectLabel">Provider AI</span><select id="active-provider"><option value="gemini">Google Gemini</option><option value="groq">Groq Cloud</option><option value="openrouter">OpenRouter</option><option value="openai">OpenAI Compatible</option></select></label><label class="model-picker"><span data-i18n="activeModelLabel">Model aktif</span><select id="active-model"></select><button class="button secondary small" id="restart-model" data-i18n="restartNow">Restart sekarang</button></label></div></div>
+              <div class="env-model-summary">
+                <div><span data-i18n="provider">Provider</span><code id="env-provider">—</code></div>
+                <div><span>LLM_MODEL</span><code id="env-model">—</code></div>
+                <div><span>LLM_QC_MODEL</span><code id="env-qc-model">—</code></div>
+                <div class="model-choice-row"><span data-i18n="modelChoices">LLM_MODEL_CHOICES</span><code id="env-model-choices">—</code></div>
+              </div>
+              <div class="table-wrap"><table><thead><tr><th data-i18n="model">Model</th><th data-i18n="role">Peran</th><th data-i18n="rpm">RPM</th><th data-i18n="tpm">TPM</th><th data-i18n="rpd">RPD</th><th data-i18n="usage">Pemakaian</th><th data-i18n="modelStatus">Status</th><th data-i18n="reset">Reset</th></tr></thead><tbody id="model-table"></tbody></table></div>
+            </article>
+          </section>
+
+          <section class="page" id="page-rateLimit">
+            <div class="page-heading"><div><p class="eyebrow" data-i18n="usageSection">ALTAIR / USAGE</p><h1 data-i18n="rateLimit">Rate Limit</h1><p class="muted" data-i18n="rateSubtitle">Pemakaian dihitung dari event permintaan bot yang tercatat.</p></div><div class="rate-actions"><button class="button secondary" id="open-google-rate-limits" data-i18n="checkGoogleLimits">Lihat kuota AI Studio</button><button class="button secondary" id="edit-limits" data-i18n="rateSettings">Atur batas</button></div></div>
+            <div class="rate-grid" id="rate-cards"></div>
+            <article class="panel table-panel"><div class="panel-heading"><div><h2 data-i18n="modelLimitStatus">Status kuota</h2><p data-i18n="limitsNote">Batas kuota adalah placeholder.</p></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="model">Model</th><th data-i18n="usage">Pemakaian</th><th data-i18n="modelStatus">Status</th><th data-i18n="reset">Reset</th></tr></thead><tbody id="rate-table"></tbody></table></div></article>
+          </section>
+
+          <section class="page" id="page-announcements">
+            <div class="page-heading"><div><p class="eyebrow" data-i18n="announcementSection">ALTAIR / ANNOUNCEMENTS</p><h1 data-i18n="announcements">Pengumuman</h1><p class="muted" data-i18n="announcementSubtitle">Susun pengumuman yang jelas dan rapi untuk channel #general.</p></div></div>
+            <article class="panel announcement-panel">
+              <label class="announcement-target"><span data-i18n="announcementTarget">Server dan channel tujuan</span><select id="announcement-target" data-i18n-aria="announcementTarget" aria-label="Server dan channel tujuan"></select></label>
+              <label for="announcement-input" class="announcement-label" data-i18n="announcementInputLabel">Inti informasi</label>
+              <textarea id="announcement-input" class="announcement-textarea" maxlength="1200" rows="5" data-i18n-placeholder="announcementPlaceholder" placeholder="Contoh: Besok ada rapat desain pukul 10.00 di ruang meeting."></textarea>
+              <div class="announcement-form-footer"><p class="muted" data-i18n="announcementInputHelp">Masukkan kalimat atau poin utama. Altair akan merapikannya tanpa menambahkan fakta baru.</p><button class="button primary" id="generate-announcement" data-i18n="generateAnnouncement">Buat draf</button></div>
+              <p class="announcement-status muted" id="announcement-status" data-i18n="announcementBotRequired">Bot harus berjalan untuk membuat dan mengirim pengumuman.</p>
+              <button class="button" id="announcement-restart-bot" data-i18n="announcementRestartBot" hidden>Mulai ulang bot melalui launcher</button>
+            </article>
+            <article class="panel announcement-panel announcement-preview" id="announcement-preview" hidden>
+              <div class="panel-heading"><div><h2 data-i18n="announcementDraft">Pratinjau pengumuman</h2><p data-i18n="announcementDraftHelp">Periksa atau sunting draf ini sebelum dikirim ke #general.</p></div></div>
+              <textarea id="announcement-draft" class="announcement-textarea draft-textarea" maxlength="2000" rows="10" data-i18n-aria="announcementDraft" aria-label="Pratinjau pengumuman"></textarea>
+              <div class="announcement-form-footer"><span></span><button class="button primary" id="send-announcement" data-i18n="sendAnnouncement">Kirim pengumuman</button></div>
+            </article>
+          </section>
+
+          <section class="page" id="page-reminders">
+            <div class="page-heading"><div><p class="eyebrow" data-i18n="preferencesSection">ALTAIR / PREFERENCES</p><h1 data-i18n="reminders">Pengingat</h1><p class="muted" data-i18n="reminderPageHelp">Atur jadwal pesan harian bot.</p></div></div>
+            <article class="panel settings-panel reminder-settings">
+              <div class="panel-heading"><div><h2 data-i18n="reminderSettings">Pengingat harian</h2><p data-i18n="reminderSettingsHelp">Atur pengingat; bot akan menyusun kalimat sesuai persona.</p></div></div>
+              <div class="settings-row"><div><b data-i18n="reminderEnabled">Aktifkan pengingat</b></div><label class="switch"><input id="reminder-enabled" type="checkbox"><span></span></label></div>
+              <div class="reminder-fields">
+                <label class="form-field"><span data-i18n="reminderTime">Jam (waktu lokal bot)</span><input id="reminder-time" type="time" required></label>
+                <label class="form-field"><span data-i18n="reminderChannel">ID channel Discord tujuan</span><input id="reminder-channel" inputmode="numeric" maxlength="20" placeholder="123456789012345678"></label>
+                <label class="form-field"><span data-i18n="reminderPurpose">Tujuan / instruksi bot</span><textarea id="reminder-purpose" rows="3" maxlength="500"></textarea></label>
+                <label class="form-field"><span data-i18n="reminderSentence">Kalimat cadangan</span><textarea id="reminder-message" rows="3" maxlength="500"></textarea></label>
+              </div>
+              <div class="reminder-footer"><small id="reminder-status" class="muted" data-i18n="reminderStatus">Pengaturan belum disimpan.</small><button class="button primary" id="save-reminder" data-i18n="saveReminder">Simpan pengingat</button></div>
+            </article>
+          </section>
+
+          <section class="page" id="page-d2d">
+            <div class="page-heading"><div><p class="eyebrow" data-i18n="preferencesSection">ALTAIR / PREFERENCES</p><h1 data-i18n="d2dTitle">Daily-to-Daily</h1><p class="muted" data-i18n="d2dSubtitle">Kelola laporan kerja dan lihat rekap tim.</p></div></div>
+            <article class="panel d2d-monitor-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2 data-i18n="d2dMonitorTitle">D2D Monitor &amp; Recap</h2>
+                  <p class="muted" data-i18n="d2dMonitorSubtitle">Pantau status laporan Divisi Multimedia (Discord &amp; D2D Launcher) serta ekspor rekap AI ke Notepad (.txt).</p>
+                </div>
+                <span class="d2d-team-count" id="d2d-monitor-count">0/5</span>
+              </div>
+              <div class="d2d-monitor-toolbar">
+                <label class="form-field d2d-date-picker-field">
+                  <span data-i18n="d2dMonitorDate">Tanggal rekap</span>
+                  <input id="d2d-monitor-date" type="date">
+                </label>
+                <button class="button secondary" id="d2d-monitor-refresh" type="button" data-i18n="d2dRefresh">Muat ulang</button>
+                <button class="button primary" id="d2d-recap-now" type="button" data-i18n="d2dRecapNow">Rekap Langsung (DM)</button>
+                <button class="button secondary" id="d2d-recap-txt" type="button" data-i18n="d2dRecapTxt">Rekap D2D ke Notepad (.txt)</button>
+                <button class="button secondary" id="d2d-open-notepad" type="button" data-i18n="d2dOpenNotepad">Buka di Notepad</button>
+              </div>
+              <p class="d2d-status muted" id="d2d-monitor-status" role="status"></p>
+              <div class="d2d-notif-box" id="d2d-notif-box">
+                <div class="d2d-notif-head">
+                  <strong data-i18n="d2dNotifTitle">Notifikasi Submit · D2D Multimedia Launcher</strong>
+                  <span class="d2d-notif-summary" id="d2d-notif-summary"></span>
+                </div>
+                <div class="d2d-notif-list" id="d2d-notif-list"></div>
+              </div>
+              <div class="d2d-monitor-list" id="d2d-monitor-list"></div>
+              <details class="d2d-recap-preview" id="d2d-recap-preview-wrap" hidden>
+                <summary data-i18n="d2dRecapPreviewTitle">Pratinjau teks rekap (.txt)</summary>
+                <pre id="d2d-recap-preview"></pre>
+              </details>
+            </article>
+            <article class="panel d2d-panel">
+              <div class="d2d-toolbar">
+                <label class="form-field"><span data-i18n="d2dProfile">Profil anggota</span><select id="d2d-member"></select></label>
+                <label class="form-field"><span data-i18n="d2dDate">Tanggal laporan</span><select id="d2d-date"><option value="today" data-i18n="d2dToday">Hari ini</option><option value="yesterday" data-i18n="d2dYesterday">Kemarin</option></select></label>
+                <button class="button secondary" id="d2d-refresh" type="button" data-i18n="d2dRefresh">Muat ulang</button>
+              </div>
+              <p class="d2d-profile-help muted" data-i18n="d2dProfileHelp">Pilih profil Anda untuk mengedit laporan pribadi; rekap anggota lain hanya untuk dibaca.</p>
+              <p class="d2d-status muted" id="d2d-status" role="status" data-i18n="d2dStartBot">Jalankan bot melalui Launcher untuk memuat laporan.</p>
+            </article>
+            <div class="d2d-content" id="d2d-content" hidden>
+              <article class="panel d2d-personal-panel">
+                <div class="panel-heading"><div><h2 data-i18n="d2dMyReport">Laporan saya</h2><p id="d2d-report-meta" class="muted"></p></div><div class="d2d-report-actions"><span class="d2d-report-status" id="d2d-submit-status"></span><button class="button primary" id="d2d-submit" type="button" data-i18n="d2dSubmit">Kirim laporan</button></div></div>
+                <div class="d2d-categories" id="d2d-categories"></div>
+              </article>
+              <article class="panel d2d-team-panel">
+                <div class="panel-heading"><div><h2 data-i18n="d2dTeam">Rekap tim</h2><p class="muted" data-i18n="d2dTeamHelp">Ringkasan baca-saja laporan semua anggota.</p></div><span class="d2d-team-count" id="d2d-team-count"></span></div>
+                <div class="d2d-team-grid" id="d2d-team-grid"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="page" id="page-logs">
+            <div class="page-heading"><div><p class="eyebrow" data-i18n="consoleSection">ALTAIR / CONSOLE</p><h1 data-i18n="logs">Log</h1><p class="muted" data-i18n="recentActivity">Aktivitas terbaru</p></div><div class="log-actions"><button class="button secondary" id="pause-logs" data-i18n="pause">Jeda auto-scroll</button><button class="button secondary" id="copy-logs" data-i18n="copy">Salin</button><button class="button secondary" id="save-logs" data-i18n="save">Simpan</button><button class="button secondary" id="clear-logs" data-i18n="clear">Bersihkan</button></div></div>
+            <article class="panel console-panel">            <div class="console-toolbar"><label class="search-box log-search"><svg><use href="../assets/icons.svg#search"/></svg><input id="log-search" data-i18n-placeholder="searchPlaceholder" placeholder="Cari log..."></label><select id="log-filter" data-i18n-aria="filterLogs" aria-label="Filter logs"><option value="all" data-i18n="all">Semua</option><option value="info" data-i18n="info">Info</option><option value="warn" data-i18n="warning">Peringatan</option><option value="error" data-i18n="error">Error</option></select></div><div class="log-list full-log" id="full-logs"></div></article>
+          </section>
+
+          <section class="page" id="page-settings">
+            <div class="page-heading"><div><p class="eyebrow" data-i18n="preferencesSection">ALTAIR / PREFERENCES</p><h1 data-i18n="settings">Pengaturan</h1><p class="muted" data-i18n="settingsSubtitle">Preferensi launcher dan konfigurasi proyek bot.</p></div></div>
+            <article class="panel settings-panel"><div class="panel-heading"><div><h2 data-i18n="folderCard">Pengaturan proyek</h2><p data-i18n="botFolder">Folder proyek bot</p></div><span class="setting-icon"><svg><use href="../assets/icons.svg#folder"/></svg></span></div><div class="folder-row"><code id="bot-folder">—</code><button class="button secondary" id="choose-folder" data-i18n="chooseFolder">Pilih folder</button><button class="icon-button" id="open-folder" data-tip="openFolder" data-i18n-aria="openFolder" aria-label="Open folder"><svg><use href="../assets/icons.svg#external"/></svg></button></div></article>
+            <article class="panel settings-panel"><div class="panel-heading"><div><h2 data-i18n="language">Bahasa</h2><p data-i18n="languageRestart">Bahasa bot berlaku setelah restart.</p></div></div><div class="settings-row"><div><b data-i18n="language">Bahasa</b><small data-i18n="languageRestart">Bahasa bot berlaku setelah restart.</small></div><div class="language-switch large"><button data-lang="id">ID</button><span></span><button data-lang="en">EN</button></div></div></article>
+            <article class="panel settings-panel"><div class="settings-row"><div><b data-i18n="autoRestart">Restart otomatis jika bot crash</b><small data-i18n="autoRestartHelp">Mati secara default; percobaan ulang memakai jeda bertahap.</small></div><label class="switch"><input id="auto-restart" type="checkbox"><span></span></label></div></article>
+            <article class="panel settings-panel"><div class="panel-heading"><div><h2 data-i18n="shortcuts">Shortcut</h2><p data-i18n="shortcutHelp">Keyboard shortcuts</p></div></div></article>
+          </section>
+        </div>
+        <footer class="footer-bar"><span><span class="online-pip"></span> ALTAIR LAUNCHER</span><span id="footer-path">—</span></footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="icon-button modal-close" id="modal-close" data-i18n-aria="close" aria-label="Close"><svg><use href="../assets/icons.svg#close"/></svg></button><h2 id="modal-title"></h2><p id="modal-text"></p><div id="modal-fields"></div><div class="modal-actions" id="modal-actions"></div></section></div>
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+    <script src="./terminalPage.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

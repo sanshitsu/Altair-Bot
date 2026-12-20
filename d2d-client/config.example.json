@@ -1,0 +1,73 @@
+{
+  "webhookUrl": "https://discord.com/api/webhooks/YOUR_WEBHOOK_ID/YOUR_WEBHOOK_TOKEN",
+  "updateServerUrl": "http://your-server-host:3847",
+  "updateServerUrls": [
+    "http://your-server-host:3847",
+    "http://192.0.2.10:3847",
+    "http://100.64.0.10:3847"
+  ],
+  "appTitle": "D2D Multimedia",
+  "timezone": "Asia/Jakarta",
+  "timeoutMs": 10000,
+  "defaultDeadlineTime": "18:00",
+  "members": [
+    "Alice",
+    "Bob",
+    "Charlie",
+    "Diana",
+    "Evan"
+  ],
+  "memberDiscordIds": {
+    "Alice": "100000000000000001",
+    "Bob": "100000000000000002",
+    "Charlie": "100000000000000003",
+    "Diana": "100000000000000004",
+    "Evan": "100000000000000005"
+  },
+  "memberRoles": {
+    "Alice": "leader",
+    "Bob": "co-leader",
+    "Charlie": "member",
+    "Diana": "member",
+    "Evan": "member"
+  },
+  "categories": [
+    { "name": "Single Post Feed", "parent": "Digital Design", "color": "#8B5CF6" },
+    { "name": "Announcement / Pengumuman", "parent": "Digital Design", "color": "#8B5CF6" },
+    { "name": "Monthly Design / Kalender Rilis", "parent": "Digital Design", "color": "#8B5CF6" },
+    { "name": "Kolase Feed Media Sosial", "parent": "Digital Design", "color": "#8B5CF6" },
+    { "name": "Cover", "parent": "Digital Design", "color": "#F97316" },
+    { "name": "Singpost", "parent": "Digital Design", "color": "#8B5CF6" },
+    { "name": "Kolase Multi-Produk", "parent": "Kolase & Revisi Image", "color": "#EC4899" },
+    { "name": "Sensor Gambar Figure/Merch", "parent": "Kolase & Revisi Image", "color": "#EC4899" },
+    { "name": "Revisi Image / Cutout", "parent": "Kolase & Revisi Image", "color": "#EC4899" },
+    { "name": "Thematic Sale", "parent": "Promotional Design", "color": "#F59E0B" },
+    { "name": "Special Sale / Flash Sale", "parent": "Promotional Design", "color": "#F59E0B" },
+    { "name": "Campaign / Pre-Order Launch", "parent": "Promotional Design", "color": "#F59E0B" },
+    { "name": "Giveaway & Komunitas", "parent": "Promotional Design", "color": "#F59E0B" },
+    { "name": "Single Print", "parent": "Single Printing", "color": "#06B6D4" },
+    { "name": "Standee Akrilik / Figure", "parent": "Single Printing", "color": "#06B6D4" },
+    { "name": "X-Banner / Roll-up Banner", "parent": "Single Printing", "color": "#06B6D4" },
+    { "name": "Store Design / POS Display", "parent": "Single Printing", "color": "#06B6D4" },
+    { "name": "Wallpaper / Wall Graphic", "parent": "Single Printing", "color": "#06B6D4" },
+    { "name": "Offset", "parent": "Offset Printing", "color": "#3B82F6" },
+    { "name": "Dus Kemasan (Packaging Box)", "parent": "Offset Printing", "color": "#3B82F6" },
+    { "name": "Brosur Lipat", "parent": "Offset Printing", "color": "#3B82F6" },
+    { "name": "Paper Bag", "parent": "Offset Printing", "color": "#3B82F6" },
+    { "name": "Postcard / Art Card", "parent": "Offset Printing", "color": "#3B82F6" },
+    { "name": "Kipas Promosi", "parent": "Offset Printing", "color": "#3B82F6" },
+    { "name": "Backdrop Panggung", "parent": "Event Design", "color": "#10B981" },
+    { "name": "Branding Booth & Pameran", "parent": "Event Design", "color": "#10B981" },
+    { "name": "Signage & Wayfinding", "parent": "Event Design", "color": "#10B981" },
+    { "name": "Key Visual (KV) Event", "parent": "Event Design", "color": "#10B981" },
+    { "name": "D2D / Umum", "parent": "Umum & Lainnya", "color": "#64748B" },
+    { "name": "Extra", "parent": "Umum & Lainnya", "color": "#EC4899" }
+  ],
+  "plane": {
+    "baseUrl": "https://api.plane.so",
+    "workspaceSlug": "your-workspace",
+    "projectId": "00000000-0000-4000-8000-000000000000",
+    "apiKey": "",
+    "autoSync": true
+  }
+}

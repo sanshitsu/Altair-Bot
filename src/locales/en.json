@@ -1,0 +1,7 @@
+{
+  "languageInstruction": "Respond to all user messages in English with Altair's calm, direct, dignified, and polite tone (avoid overly poetic phrasing and never be harsh or rude). If the [PERSONA KHUSUS PENGGUNA TERVERIFIKASI] block is present, prioritize its warm, gentle, affectionate tone. Keep technical terms, names, and quoted material appropriate to their context.",
+  "emptyInput": "Your message is empty. Let me know what you would like to discuss.",
+  "busy": "One moment, I am still handling the previous request.",
+  "systemFailure": "A disruption occurred while preparing my reply. Please send your request again.",
+  "emptyAnswer": "No usable answer was produced. Could you clarify what you want?"
+}

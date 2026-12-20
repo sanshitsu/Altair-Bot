@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none';">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D2D Multimedia</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Clean, Readable Left Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-copy">
+            <strong id="app-title">D2D Multimedia</strong>
+            <small id="today-label">—</small>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebar-nav" aria-label="Navigasi Utama">
+          <button type="button" class="nav-pill active" data-view="board">
+            <span class="nav-icon" data-fi="board"></span>
+            <span>D2D Board</span>
+          </button>
+          <button type="button" class="nav-pill" data-view="history">
+            <span class="nav-icon" data-fi="history"></span>
+            <span>Riwayat</span>
+          </button>
+          <button type="button" class="nav-pill" data-view="recap" id="nav-recap" hidden>
+            <span class="nav-icon" data-fi="recap"></span>
+            <span>Rekap D2D</span>
+          </button>
+          <button type="button" class="nav-pill" data-view="settings">
+            <span class="nav-icon" data-fi="settings"></span>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+
+        <!-- Embedded Team List in Sidebar -->
+        <div class="sidebar-team">
+          <div class="sidebar-section-head">
+            <span class="section-title-inline">
+              <span class="xs-icon" data-fi="users"></span>
+              <span>TIM <strong id="team-report-ratio">0/5</strong></span>
+            </span>
+            <div class="sidebar-head-actions">
+              <button class="mini-link-btn" id="btn-view-all-team" type="button" title="Lihat task semua member">Semua</button>
+              <button class="mini-icon-btn" id="btn-refresh-team" type="button" title="Segarkan data tim"><span class="xs-icon" data-fi="refresh"></span></button>
+            </div>
+          </div>
+          <div class="thin-progress-track" aria-hidden="true">
+            <div class="thin-progress-fill" id="team-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="member-queue-list" id="member-queue-list"></div>
+        </div>
+
+        <!-- Profile & Attendance Card (Terkunci ke sesi Discord) -->
+        <div class="profile-card">
+          <div class="profile-top">
+            <span class="profile-avatar" id="profile-avatar">D</span>
+            <div class="profile-identity">
+              <strong id="profile-name" class="profile-name">—</strong>
+              <span class="role-badge" id="actor-role-badge">MBR</span>
+            </div>
+            <button class="row-icon-btn profile-logout-btn" id="btn-logout" type="button" title="Logout / Ganti Akun Discord">
+              <span data-fi="logout"></span>
+            </button>
+          </div>
+          <label class="attendance-row">
+            <span class="att-dot" id="self-att-dot"></span>
+            <span class="att-label">Status</span>
+            <select id="self-attendance-select" class="att-select" aria-label="Status Kehadiran Hari Ini">
+              <option value="Masuk">Masuk</option>
+              <option value="Izin">Izin</option>
+              <option value="Cuti">Cuti</option>
+              <option value="Sakit">Sakit</option>
+              <option value="Libur">Libur</option>
+            </select>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Column -->
+      <div class="main-column">
+        <!-- Top Header Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="topbar-search-wrap">
+              <span class="search-icon" data-fi="search"></span>
+              <input
+                id="search-input"
+                class="search-input"
+                type="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Cari task, kategori, atau catatan... (Ctrl+F)"
+              >
+            </div>
+            <div class="select-with-icon">
+              <span class="field-icon" data-fi="filter"></span>
+              <select id="category-filter" class="topbar-select" aria-label="Filter Kategori">
+                <option value="all">Semua Kategori</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="icon-pill-btn theme-toggle-btn" id="btn-theme-toggle" type="button" title="Ganti Tema (Dark / Light)" aria-label="Ganti Tema">
+              <span class="btn-icon" id="theme-toggle-icon" data-fi="sun"></span>
+            </button>
+            <button class="icon-pill-btn" id="btn-sync-plane" type="button" title="Tarik task terbaru dari Plane">
+              <span class="spinner dark" id="plane-spinner" hidden></span>
+              <span class="btn-icon" data-fi="plane"></span>
+              <span id="plane-sync-label">Sync Plane</span>
+            </button>
+            <div class="conn-chip" id="conn-chip" title="Status koneksi Discord Webhook">
+              <span class="conn-dot"></span>
+              <span id="conn-label">Cek...</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Alert Banners -->
+        <div class="banners-stack">
+          <div class="alert-banner update-banner" id="update-banner" hidden>
+            <div class="banner-row">
+              <span class="banner-copy">
+                <span class="btn-icon accent" data-fi="download"></span>
+                <span id="update-banner-text">Update D2D Multimedia siap diterapkan.</span>
+              </span>
+              <div class="banner-actions">
+                <button class="btn lime small" id="btn-apply-update" type="button">Muat Ulang</button>
+                <button class="btn ghost small" id="btn-dismiss-update" type="button">Nanti</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-banner error" id="plane-identity-banner" hidden>
+            <div class="banner-row">
+              <span>Task Plane disembunyikan karena identitas Plane PC ini belum ada. Aplikasi mencoba mengambilnya dari PC Server, atau isi Plane User ID di Pengaturan.</span>
+              <button class="btn ghost small" id="btn-goto-plane-identity" type="button">Pengaturan</button>
+            </div>
+          </div>
+
+          <div class="alert-banner error" id="config-banner" hidden>
+            <div class="banner-row">
+              <span id="config-error-text">Konfigurasi Webhook belum siap.</span>
+              <button class="btn ghost small" id="btn-goto-settings" type="button">Pengaturan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: D2D BOARD -->
+        <main class="workspace-scroll" id="view-board">
+          <div class="board-container">
+            <!-- Clean Header & Action Bar -->
+            <div class="board-header-bar">
+              <div class="summary-left">
+                <h1 id="viewing-title">Task Saya</h1>
+                <span class="date-iso-pill">
+                  <span class="xs-icon" data-fi="calendar"></span>
+                  <span id="date-iso">—</span>
+                </span>
+                <span class="status-lime-pill" id="submit-status">Belum dikirim</span>
+                <span class="readonly-pill" id="readonly-pill" hidden>Read-Only</span>
+                <select id="viewing-attendance-select" class="topbar-select compact-att" title="Ubah kehadiran member ini" hidden>
+                  <option value="Masuk">Masuk</option>
+                  <option value="Izin">Izin</option>
+                  <option value="Cuti">Cuti</option>
+                  <option value="Sakit">Sakit</option>
+                  <option value="Libur">Libur</option>
+                </select>
+              </div>
+
+              <div class="summary-right">
+                <button class="btn ghost" id="btn-header-recap-now" type="button" hidden>
+                  <span class="btn-icon" data-fi="recap"></span>
+                  <span>Send Recap Now</span>
+                </button>
+                <button class="btn white-primary" id="btn-submit" type="button" title="Kirim / Update laporan ke Discord (Ctrl+Enter)">
+                  <span class="spinner dark" id="submit-spinner" hidden></span>
+                  <span class="btn-icon" data-fi="send"></span>
+                  <span id="submit-label">Kirim Laporan</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Clean 2-Row Quick-Add Card -->
+            <form class="quick-add-box" id="quick-add-form" autocomplete="off">
+              <div class="qa-row-primary">
+                <input
+                  id="add-title"
+                  class="qa-input qa-title"
+                  type="text"
+                  maxlength="180"
+                  placeholder="+ Tambah pekerjaan D2D hari ini... (Ctrl+K, Enter untuk simpan)"
+                  required
+                >
+                <button class="btn lime qa-submit" id="btn-add-task" type="submit">
+                  <span class="btn-icon" data-fi="plus"></span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+              <div class="qa-row-meta">
+                <select id="add-category" class="qa-select qa-category" aria-label="Kategori"></select>
+                <select id="add-status" class="qa-select qa-status" aria-label="Status">
+                  <option value="Plan">Plan</option>
+                  <option value="On Progress" selected>On Progress</option>
+                  <option value="Blocker">Blocker</option>
+                  <option value="Done">Done</option>
+                </select>
+                <div class="qa-deadline-group" title="Deadline (opsional)">
+                  <span class="field-icon" data-fi="calendar"></span>
+                  <input id="add-deadline" class="qa-date" type="date" aria-label="Tanggal Deadline">
+                  <input id="add-deadline-time" class="qa-time" type="time" aria-label="Jam Deadline">
+                </div>
+                <select id="add-delegate-to" class="qa-select qa-delegate" aria-label="Delegasi ke Member" title="Delegasikan task langsung ke member" hidden></select>
+                <div class="input-with-icon qa-notes-wrap">
+                  <span class="field-icon" data-fi="note"></span>
+                  <input
+                    id="add-notes"
+                    class="qa-input qa-notes"
+                    type="text"
+                    maxlength="300"
+                    placeholder="Catatan / kendala (opsional)..."
+                  >
+                </div>
+              </div>
+            </form>
+
+            <!-- Readable Filter Strip -->
+            <div class="list-toolbar">
+              <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter Status">
+                <button type="button" class="filter-pill active" data-filter="all">Semua <span class="pill-count" id="count-all">0</span></button>
+                <button type="button" class="filter-pill" data-filter="Plan"><span class="dot dot-plan"></span>Plan <span class="pill-count" id="count-plan">0</span></button>
+                <button type="button" class="filter-pill" data-filter="On Progress"><span class="dot dot-progress"></span>On Progress <span class="pill-count" id="count-progress">0</span></button>
+                <button type="button" class="filter-pill" data-filter="Blocker"><span class="dot dot-blocker"></span>Blocker <span class="pill-count" id="count-blocker">0</span></button>
+                <button type="button" class="filter-pill" data-filter="Done"><span class="dot dot-done"></span>Done <span class="pill-count" id="count-done">0</span></button>
+              </div>
+              <div class="list-meta">
+                <span id="backlog-meta" class="muted-text"></span>
+                <span id="save-status" class="muted-text">Tersimpan lokal</span>
+              </div>
+            </div>
+
+            <!-- Breathable, Easy-to-Read Task Cards -->
+            <div class="task-list" id="task-list"></div>
+          </div>
+        </main>
+
+        <!-- VIEW 2: RIWAYAT -->
+        <main class="workspace-scroll" id="view-history" hidden>
+          <div class="single-pane">
+            <div class="board-header-bar">
+              <div class="summary-left">
+                <h1>Riwayat D2D</h1>
+              </div>
+              <div class="summary-right">
+                <select id="history-member-select" class="topbar-select"></select>
+                <input id="history-date-input" type="date" class="topbar-select">
+                <button class="btn ghost small" id="btn-refresh-history" type="button">
+                  <span class="btn-icon" data-fi="refresh"></span>
+                  <span>Muat</span>
+                </button>
+              </div>
+            </div>
+            <div class="history-date-chips" id="history-date-chips"></div>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </main>
+
+        <!-- VIEW 3: REKAP D2D (Leader & Co-Leader ONLY) -->
+        <main class="workspace-scroll" id="view-recap" hidden>
+          <div class="single-pane">
+            <div class="board-header-bar">
+              <div class="summary-left">
+                <h1>Rekap D2D</h1>
+                <div class="segmented-toggle" id="recap-mode-toggle">
+                  <button type="button" class="seg-btn active" data-mode="daily">Harian</button>
+                  <button type="button" class="seg-btn" data-mode="weekly">Mingguan</button>
+                </div>
+                <input id="recap-date-input" type="date" class="topbar-select">
+                <button class="btn ghost small" id="btn-refresh-recap" type="button">
+                  <span class="btn-icon" data-fi="refresh"></span>
+                  <span>Refresh</span>
+                </button>
+              </div>
+              <div class="summary-right">
+                <button class="btn ghost small" id="btn-copy-recap" type="button">
+                  <span class="btn-icon" data-fi="copy"></span>
+                  <span>Salin</span>
+                </button>
+                <button class="btn ghost small" id="btn-open-recap-notepad" type="button">
+                  <span class="btn-icon" data-fi="recap"></span>
+                  <span>Notepad (.txt)</span>
+                </button>
+                <button class="btn lime small" id="btn-send-recap-now" type="button">
+                  <span class="btn-icon" data-fi="send"></span>
+                  <span>Send Recap Now</span>
+                </button>
+              </div>
+            </div>
+            <div class="muted-text" id="recap-meta">Memuat pratinjau...</div>
+            <pre class="recap-preview" id="recap-preview"></pre>
+          </div>
+        </main>
+
+        <!-- VIEW 4: PENGATURAN -->
+        <main class="workspace-scroll" id="view-settings" hidden>
+          <div class="single-pane">
+            <div class="board-header-bar">
+              <div class="summary-left">
+                <h1>Pengaturan</h1>
+              </div>
+              <div class="summary-right">
+                <button class="btn ghost small" id="btn-open-config-dir" type="button">
+                  <span class="btn-icon" data-fi="folder"></span>
+                  <span>Buka Folder Config</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-title"><span class="btn-icon accent" data-fi="send"></span><strong>Discord Webhook</strong></div>
+              <div class="settings-row">
+                <input id="webhook-url-input" class="qa-input" type="url" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/...">
+                <button class="btn white-primary small" id="btn-save-webhook" type="button">Simpan</button>
+                <button class="btn ghost small" id="btn-recheck" type="button">Cek Koneksi</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-title"><span class="btn-icon accent" data-fi="plane"></span><strong>Integrasi Plane (2-Arah Pull &amp; Push)</strong></div>
+              <div class="settings-row">
+                <input id="plane-key-input" class="qa-input" type="password" autocomplete="off" spellcheck="false" placeholder="plane_api_...">
+                <button class="btn white-primary small" id="btn-save-plane-key" type="button">Simpan &amp; Sync</button>
+              </div>
+              <div class="settings-row">
+                <input id="plane-user-id-input" class="qa-input" type="text" autocomplete="off" spellcheck="false" aria-label="Plane User ID" placeholder="Plane User ID (UUID), terisi otomatis dari PC Server">
+                <button class="btn ghost small" id="btn-save-plane-user-id" type="button">Simpan ID</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-title"><span class="btn-icon accent" data-fi="sun"></span><strong>Tampilan &amp; Tema</strong></div>
+              <div class="settings-row">
+                <div class="segmented-toggle" id="theme-mode-toggle" role="group" aria-label="Pilih Tema">
+                  <button type="button" class="seg-btn active" data-theme-option="dark">Dark Mode</button>
+                  <button type="button" class="seg-btn" data-theme-option="light">Light Mode</button>
+                </div>
+                <span class="muted-text">Tersimpan otomatis per PC.</span>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-title"><span class="btn-icon accent" data-fi="bell"></span><strong>System Tray &amp; Pengingat Lokal</strong></div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="pref-minimize-tray" checked>
+                <span>Minimize ke System Tray saat menutup jendela (klik X)</span>
+              </label>
+              <div class="settings-row">
+                <input id="pref-reminder-times" class="qa-input" type="text" value="16:45, 17:30" placeholder="16:45, 17:30">
+                <button class="btn ghost small" id="btn-save-prefs" type="button">Simpan</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-title"><span class="btn-icon accent" data-fi="download"></span><strong>PC Server LAN &amp; OTA Auto-Update</strong></div>
+              <div class="muted-text" id="settings-server-info">Server LAN: —</div>
+              <div class="banner-actions">
+                <button class="btn ghost small" id="btn-sync-team-config" type="button">
+                  <span class="btn-icon" data-fi="refresh"></span>
+                  <span>Sync Config Tim</span>
+                </button>
+                <button class="btn lime small" id="btn-check-update-settings" type="button">
+                  <span class="btn-icon" data-fi="download"></span>
+                  <span>Cek Update OTA</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Clean Footer Status Bar -->
+        <footer class="statusbar">
+          <span class="status-left">
+            <span class="online-pip" id="footer-pip"></span>
+            <span id="footer-version">D2D MULTIMEDIA</span>
+          </span>
+          <span class="statusbar-right">
+            <span class="shortcut-hint">Ctrl+K Tambah · Ctrl+F Cari · Ctrl+Enter Kirim</span>
+            <span aria-hidden="true">•</span>
+            <button class="status-link-btn" id="btn-check-update" type="button">Cek Update</button>
+            <span aria-hidden="true">•</span>
+            <span id="footer-sync">Sync: —</span>
+          </span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Discord DM OTP Login Screen Overlay -->
+    <div class="auth-screen" id="auth-screen" hidden>
+      <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-head">
+          <span class="brand-mark auth-brand-mark"><span data-fi="shield"></span></span>
+          <div class="auth-head-copy">
+            <h2 id="auth-title">Login via Discord</h2>
+            <p class="auth-subtitle">Verifikasi akun D2D Multimedia · <strong id="auth-device-name">PC</strong></p>
+          </div>
+        </div>
+
+        <div class="auth-error" id="auth-error" hidden></div>
+
+        <!-- Step 1: Masukkan Discord User ID -->
+        <form class="auth-step" id="auth-step-select" autocomplete="off">
+          <label class="auth-field">
+            <span>Discord User ID</span>
+            <input
+              id="auth-discord-id"
+              class="auth-id-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="24"
+              placeholder="Contoh: 100000000000000002"
+              spellcheck="false"
+              required
+            >
+          </label>
+          <p class="auth-hint">Masukkan <strong>Discord User ID</strong> Anda (Discord → klik kanan profil Anda → <em>Salin ID Pengguna</em>). Bot Altair akan mengirim kode OTP 6 digit ke DM Anda, lalu langsung membuka dashboard milik Anda sendiri.</p>
+          <button class="btn lime auth-submit-btn" id="btn-request-otp" type="submit">
+            <span class="spinner" id="auth-req-spinner" hidden></span>
+            <span class="btn-icon" data-fi="lock"></span>
+            <span id="auth-req-label">Kirim Kode ke DM Discord</span>
+          </button>
+        </form>
+
+        <!-- Step 2: Masukkan 6-Digit OTP -->
+        <form class="auth-step" id="auth-step-otp" autocomplete="off" hidden>
+          <p class="auth-otp-info" id="auth-otp-info">Kode 6 digit telah dikirim ke DM Discord Anda.</p>
+          <label class="auth-field">
+            <span>Kode Verifikasi (6 Digit)</span>
+            <input
+              id="auth-otp-input"
+              class="auth-otp-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="000000"
+              autocomplete="one-time-code"
+              required
+            >
+          </label>
+          <button class="btn lime auth-submit-btn" id="btn-verify-otp" type="submit">
+            <span class="spinner" id="auth-verify-spinner" hidden></span>
+            <span class="btn-icon" data-fi="check"></span>
+            <span id="auth-verify-label">Verifikasi &amp; Masuk</span>
+          </button>
+          <div class="auth-secondary-actions">
+            <button class="btn ghost small" id="btn-resend-otp" type="button">Kirim Ulang Kode</button>
+            <button class="btn ghost small" id="btn-auth-back" type="button">Ganti Akun</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delegate Modal (Leader & Co-Leader only) -->
+    <div class="modal-backdrop" id="delegate-modal" hidden>
+      <div class="modal-card">
+        <div class="settings-title"><span class="btn-icon accent" data-fi="delegate"></span><h3>Delegasikan Task</h3></div>
+        <p class="muted-text" id="delegate-task-preview"></p>
+        <label class="modal-field">
+          <span>Pilih Member Tujuan</span>
+          <select id="delegate-target-select" class="qa-select"></select>
+        </label>
+        <div class="modal-actions">
+          <button class="btn ghost small" id="btn-delegate-cancel" type="button">Batal</button>
+          <button class="btn lime small" id="btn-delegate-confirm" type="button">Delegasikan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+    <script src="./icons.js"></script>
+    <script src="./taskModel.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

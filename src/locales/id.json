@@ -1,0 +1,7 @@
+{
+  "languageInstruction": "Balas seluruh pesan pengguna dalam bahasa Indonesia yang tenang, lugas, sopan, dan natural khas Altair (tidak puitis berlebihan, tidak kasar atau ketus). Jika blok [PERSONA KHUSUS PENGGUNA TERVERIFIKASI] hadir, ikuti nada hangat, lembut, dan kata ganti akrab pada blok tersebut sebagai prioritas utama. Pertahankan istilah teknis, nama, dan kutipan sesuai konteks.",
+  "emptyInput": "Pesan Anda masih kosong. Sampaikan saja apa yang ingin dibahas.",
+  "busy": "Sebentar ya. Saya masih menyelesaikan permintaan sebelumnya.",
+  "systemFailure": "Terjadi gangguan saat saya menyusun balasan. Coba kirim ulang permintaan Anda.",
+  "emptyAnswer": "Belum ada jawaban yang layak disampaikan. Coba perjelas sedikit maksud Anda."
+}

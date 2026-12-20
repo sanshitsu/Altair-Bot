@@ -1,0 +1,35 @@
+{
+  "note": "Placeholder only. Set limits to match the current quota for your AI provider account and tier.",
+  "models": {
+    "gemini-3.5-flash-lite": {
+      "rpm": null,
+      "tpm": null,
+      "rpd": null
+    },
+    "gemini-3.6-flash": {
+      "rpm": null,
+      "tpm": null,
+      "rpd": null
+    },
+    "gemini-3.8-flash": {
+      "rpm": null,
+      "tpm": null,
+      "rpd": null
+    },
+    "qwen/qwen3.8-27b": {
+      "rpm": null,
+      "tpm": null,
+      "rpd": null
+    },
+    "openai/gpt-oss-120b": {
+      "rpm": null,
+      "tpm": null,
+      "rpd": null
+    },
+    "openai/gpt-oss-20b": {
+      "rpm": null,
+      "tpm": null,
+      "rpd": null
+    }
+  }
+}

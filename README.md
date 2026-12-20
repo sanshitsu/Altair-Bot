@@ -1,4 +1,8 @@
-# Altair — Multimedia Creative QC, Task & Team Productivity Discord Bot
+<p align="center">
+  <img src="./docs/images/hero-banner.jpg" alt="Altair — Multimodal Creative QC, Task & Team Productivity Discord Bot" width="100%" />
+</p>
+
+# Altair — Multimodal Creative QC, Task & Team Productivity Discord Bot
 
 **Altair** (*Gunpuku no Princess* — inspired by *Re:Creators*) is a modular Discord bot and desktop companion ecosystem built for creative/multimedia teams and communities. Powered by Node.js 22+, Python 3.8+, and multi-provider LLMs, Altair combines **visual Creative QC**, **automated brand guideline validation**, **design ticketing**, **daily-to-daily (D2D) reporting with Plane sync**, **AI image search & generation**, **autonomous code/game file delivery**, and two dedicated Windows Electron desktop companions.
 
@@ -30,6 +34,12 @@
 - **Logo & Visual Asset Fingerprinting:** Compares and attaches up to 3 official brand reference assets so the model can inspect visual consistency.
 - **Font Policy Context:** Injects licensed fonts and forbidden font rules into the review context.
 
+<p align="center">
+  <img src="./docs/images/feature-creative-qc.jpg" alt="Altair Creative QC & CIEDE2000 Brand Validation in Discord" width="92%" />
+  <br />
+  <em>Visual Creative QC, CIEDE2000 brand palette verification, prioritized revisions, and interactive follow-up buttons inside Discord.</em>
+</p>
+
 ### 3. Multi-Provider AI Engine & Resilience
 - **Supported Providers:**
   - **Google AI Studio (`gemini`)** — supports multi-key rotation, per-model fallback, and video analysis.
@@ -49,6 +59,12 @@
 - Generates complete, runnable code files (HTML, CSS, JS, TS, Python, JSON, SVG, SQL, PHP, Markdown, etc.) and offline single-file HTML5 canvas/Web Audio games via the `buat_file_kode` tool.
 - Delivers generated files directly as Discord attachments with size validation and safety guardrails.
 
+<p align="center">
+  <img src="./docs/images/feature-tools-tickets.jpg" alt="Altair Design Ticketing, Autonomous Code File Delivery & AI Image Generation" width="92%" />
+  <br />
+  <em>Automated design ticket threads with role-gated buttons (left) alongside autonomous <code>/kode</code> file attachments and AI image generation (right).</em>
+</p>
+
 ### 6. Image Search, AI Image Generation & Expressive GIFs
 - **Web & Image Search:** Supports Brave Search (strict SafeSearch), Openverse, Wikimedia Commons, and Indonesian Wikipedia topic summaries, delivering images as Discord attachments with source links.
 - **AI Image Generation:** Multi-provider pipeline (`auto` → Antigravity / Gemini Image / Pollinations.ai / OpenAI-compatible) supporting aspect ratios (`1:1`, `16:9`, `9:16`, `4:3`, `3:4`) and safety filtering.
@@ -63,6 +79,22 @@
   - `18:50` — Evening D2D report prompt with attachment & quick-open button.
 - **Plane REST API Integration (`/plane`):** Strict per-member task isolation mapped via `config/plane-members.json` (members see only their own assigned issues; leads can view team summaries), with idempotent D2D sync and bidirectional status updates in `d2d-client`.
 - **D2D Webhook Sync:** Listens for verified D2D Member Launcher webhooks (`D2D_WEBHOOK_ID`) to keep Discord, D2D storage, and recaps synchronized.
+
+### Desktop Companions Preview
+
+#### Altair Launcher (Admin Control Panel & ConPTY Terminal)
+<p align="center">
+  <img src="./docs/images/feature-altair-launcher.jpg" alt="Altair Launcher Windows Electron Control Panel" width="92%" />
+  <br />
+  <em>Manage bot lifecycle, masked API key pools, local RPM/TPM/RPD rate-limit tracking, D2D status, and embedded ConPTY terminal sessions from one desktop dashboard.</em>
+</p>
+
+#### D2D Member Launcher & LAN/Tailscale Hub
+<p align="center">
+  <img src="./docs/images/feature-d2d-client.jpg" alt="D2D Member Launcher with Discord DM OTP & Plane Sync" width="92%" />
+  <br />
+  <em>Standalone daily task workspace with Discord DM OTP authentication, strict per-member Plane isolation, Discord Webhook publishing, and automatic OTA updates.</em>
+</p>
 
 ### 8. Conversation Memory, Interactive Controls & Hardening
 - **Sliding-Window Memory + Rolling Topic Archive:** Configurable per-user or shared per-channel (`SESSION_SCOPE`), with TTL/LRU cleanup, optional atomic disk persistence (`SESSION_PERSIST`), and token-efficient `[Ctx: ...]` channel history.

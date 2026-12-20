@@ -1,0 +1,20 @@
+{
+  "_petunjuk": "CONTOH. Salin berkas ini menjadi brand-guideline.json lalu ganti seluruh isinya dengan data resmi brand. Kunci yang diawali garis bawah diabaikan. Berkas dibaca ulang otomatis saat berubah.",
+  "brand": "Nama Brand (contoh)",
+  "tolerance": 6,
+  "ignoreNeutrals": true,
+  "colors": [
+    { "name": "Biru Utama", "hex": "#1E40AF", "role": "primary", "cmyk": [100, 80, 0, 10] },
+    { "name": "Kuning Aksen", "hex": "#FACC15", "role": "accent" },
+    { "name": "Merah Promo", "hex": "#DC2626", "role": "promo" }
+  ],
+  "fonts": [
+    { "family": "Montserrat", "license": "SIL Open Font License (Google Fonts)", "use": "judul" },
+    { "family": "Open Sans", "license": "Apache 2.0 (Google Fonts)", "use": "isi" }
+  ],
+  "forbiddenFonts": ["Comic Sans MS", "Papyrus"],
+  "assets": [
+    { "name": "Logo Utama", "file": "assets/logo-utama.png", "aliases": ["logo.png", "brand-mark.png"] },
+    { "name": "Logo Putih", "file": "assets/logo-putih.png" }
+  ]
+}
