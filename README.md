@@ -280,4 +280,4 @@ cd d2d-client && node --test tests/d2dClient.test.cjs tests/otaUpdate.test.cjs t
 
 ## License
 
-Released under the **ISC License** (see [`package.json`](./package.json)).
+Released under the **ISC License** — see [`LICENSE`](./LICENSE) for details.
