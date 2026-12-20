@@ -1,4 +1,4 @@
-# Altair — Multimodal Creative QC, Task & Team Productivity Discord Bot
+# Altair — MultimediaCreative QC, Task & Team Productivity Discord Bot
 
 **Altair** (*Gunpuku no Princess* — inspired by *Re:Creators*) is a modular Discord bot and desktop companion ecosystem built for creative/multimedia teams and communities. Powered by Node.js 22+, Python 3.8+, and multi-provider LLMs, Altair combines **visual Creative QC**, **automated brand guideline validation**, **design ticketing**, **daily-to-daily (D2D) reporting with Plane sync**, **AI image search & generation**, **autonomous code/game file delivery**, and two dedicated Windows Electron desktop companions.
 
