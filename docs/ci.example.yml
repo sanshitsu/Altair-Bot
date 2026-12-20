@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test Core Bot, Launcher & D2D Client
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install core dependencies
+        run: npm ci
+
+      - name: Syntax check (Node & Python)
+        run: |
+          npm run check
+          python -m py_compile python/intent_router.py
+
+      - name: Run core Discord bot test suite
+        run: npm test
+
+      - name: Run Altair Launcher unit tests
+        working-directory: altair-launcher
+        run: node --test tests/botEnv.test.cjs tests/locales.test.cjs tests/usageMetrics.test.cjs
+
+      - name: Run D2D Member Launcher & RBAC tests
+        working-directory: d2d-client
+        run: node --test tests/d2dClient.test.cjs tests/otaUpdate.test.cjs tests/planeIsolation.test.cjs tests/teamHubRbac.test.cjs

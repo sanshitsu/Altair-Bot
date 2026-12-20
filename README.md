@@ -2,7 +2,33 @@
   <img src="./docs/images/hero-banner.jpg" alt="Altair — Multimodal Creative QC, Task & Team Productivity Discord Bot" width="100%" />
 </p>
 
-# Altair — Multimodal Creative QC, Task & Team Productivity Discord Bot
+<h1 align="center">Altair</h1>
+
+<p align="center">
+  <strong>Multimodal Creative QC, Brand Validation, Task Ticketing, D2D Reporting &amp; Plane Sync Discord Bot + Electron Desktop Companions</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Tests-592%20passing-3fb950?logo=checkmarx&logoColor=white" alt="Tests: 592 passing" />
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D22-339933?logo=node.js&logoColor=white" alt="Node.js 22+" />
+  <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white" alt="Python 3.8+" />
+  <img src="https://img.shields.io/badge/discord.js-v14-5865F2?logo=discord&logoColor=white" alt="discord.js v14" />
+  <img src="https://img.shields.io/badge/Electron-Desktop%20Companions-47848F?logo=electron&logoColor=white" alt="Electron Companions" />
+  <img src="https://img.shields.io/badge/License-ISC-blue.svg" alt="License: ISC" />
+</p>
+
+<p align="center">
+  <a href="#ecosystem-overview">Ecosystem</a> •
+  <a href="#key-features">Features</a> •
+  <a href="#desktop-companions-preview">Desktop Apps</a> •
+  <a href="#slash-commands--context-menus">Commands</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#testing">Testing</a> •
+  <a href="#security--secret-hygiene">Security</a>
+</p>
+
+---
 
 **Altair** (*Gunpuku no Princess* — inspired by *Re:Creators*) is a modular Discord bot and desktop companion ecosystem built for creative/multimedia teams and communities. Powered by Node.js 22+, Python 3.8+, and multi-provider LLMs, Altair combines **visual Creative QC**, **automated brand guideline validation**, **design ticketing**, **daily-to-daily (D2D) reporting with Plane sync**, **AI image search & generation**, **autonomous code/game file delivery**, and two dedicated Windows Electron desktop companions.
 
@@ -140,6 +166,19 @@
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    U["Discord Server\n(@mention / Slash / Context Menu)"] <--> BOT["Altair Core Bot\n(Node.js 22 + discord.js v14)"]
+    BOT --> PY["Python Intent Router\n(python/intent_router.py)"]
+    BOT --> LLM["Multi-Provider LLM Router\n(Gemini · Groq · OpenRouter · OpenAI)"]
+    BOT --> BRAND["Brand QC & Media Engine\n(CIEDE2000 · sharp · Gemini Files)"]
+    BOT <--> PLANE["Plane REST API\n(Strict Per-Member Isolation)"]
+    LAUNCHER["Altair Launcher\n(Electron Admin Panel + ConPTY)"] <-->|IPC & Usage Stream| BOT
+    D2D["D2D Member Launcher\n(Standalone Electron App)"] <-->|Discord DM OTP + OTA| HUB["D2D LAN / Tailscale Hub\n(RBAC & Team Sync)"]
+    D2D -->|Verified Webhook| U
+    D2D <--> PLANE
+```
+
 ```text
 Altair/
 ├── src/
@@ -232,6 +271,12 @@ cd d2d-client && node --test tests/d2dClient.test.cjs tests/otaUpdate.test.cjs t
 - Never commit `.env`, `config/plane-members.json`, `d2d-client/config.json`, `brand/brand-guideline.json`, `data/`, or `exports/`.
 - All registered API keys, Discord tokens, webhook URLs, and Plane keys are automatically masked in application logs.
 - See [`SECURITY.md`](./SECURITY.md) for deployment hardening tips and vulnerability reporting.
+
+## Documentation & Community
+
+- [`CHANGELOG.md`](./CHANGELOG.md) — Release history and feature highlights
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Development workflow and how to add slash commands
+- [`SECURITY.md`](./SECURITY.md) — Secret hygiene, safeguards, and vulnerability reporting
 
 ## License
 
