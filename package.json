@@ -1,0 +1,37 @@
+{
+  "name": "altair-bot",
+  "version": "2.1.0",
+  "description": "Altair (Gunpuku no Princess — Re:Creators) Discord Bot",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "aktif": "node src/index.js",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "stop": "node scripts/stop.js",
+    "manage": "node scripts/manage.js",
+    "test": "node --import ./tests/testSetup.js --test \"tests/**/*.test.js\"",
+    "deploy-commands": "node scripts/deploy-commands.js",
+    "check": "node --check src/index.js"
+  },
+  "keywords": [
+    "discord-bot",
+    "altair",
+    "re-creators",
+    "gemini",
+    "slash-commands",
+    "persona"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "node-cron": "^4.6.0",
+    "sharp": "^0.35.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

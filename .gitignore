@@ -1,0 +1,35 @@
+# Dependencies & build outputs
+node_modules/
+altair-launcher/node_modules/
+altair-launcher/dist/
+d2d-client/node_modules/
+d2d-client/dist/
+__pycache__/
+*.py[cod]
+
+# Secrets & local configuration (NEVER commit these!)
+.env
+.env.*
+!.env.example
+config/plane-members.json
+d2d-client/config.json
+brand/brand-guideline.json
+
+# Runtime state, data, logs & exports
+data/
+logs/
+exports/
+session-state/
+installed-plugins/
+session-store.db*
+settings.json.lock
+.bot.pid
+.bot.stop
+*.log
+tmp-*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
