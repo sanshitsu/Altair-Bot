@@ -1,7 +1,7 @@
 # D2D Member Launcher & LAN Hub (`d2d-client`)
 
 <p align="center">
-  <img src="../docs/images/feature-d2d-client.jpg" alt="D2D Member Launcher with Discord DM OTP & Plane Sync" width="95%" />
+  <img src="../docs/images/altair-d2d-client-ui.jpg" alt="D2D Member Launcher with Discord DM OTP & Plane Sync" width="95%" />
 </p>
 
 A lightweight standalone desktop application and local Team Sync / OTA Update server for daily-to-daily (D2D) task reporting synchronized with the **Altair Discord Bot** and **Plane** — without distributing the Discord bot token, `.env`, or AI API keys to team members.

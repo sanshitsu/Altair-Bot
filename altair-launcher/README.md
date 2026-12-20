@@ -1,7 +1,7 @@
 # Altair Launcher
 
 <p align="center">
-  <img src="../docs/images/feature-altair-launcher.jpg" alt="Altair Launcher Windows Electron Control Panel" width="95%" />
+  <img src="../docs/images/altair-launcher-ui.jpg" alt="Altair Launcher Windows Electron Control Panel" width="95%" />
 </p>
 
 Windows Electron control panel for managing the **Altair Discord Bot** locally with zero terminal friction.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/images/hero-banner.jpg" alt="Altair — Multimedia Creative QC, Task & Team Productivity Discord Bot" width="100%" />
+  <img src="./docs/images/altair-hero-banner.jpg" alt="Altair — Multimedia Creative QC, Task & Team Productivity Discord Bot" width="100%" />
 </p>
 
 <h1 align="center">Altair</h1>
@@ -61,7 +61,7 @@
 - **Font Policy Context:** Injects licensed fonts and forbidden font rules into the review context.
 
 <p align="center">
-  <img src="./docs/images/feature-creative-qc.jpg" alt="Altair Creative QC & CIEDE2000 Brand Validation in Discord" width="92%" />
+  <img src="./docs/images/altair-creative-qc.jpg" alt="Altair Creative QC & CIEDE2000 Brand Validation in Discord" width="92%" />
   <br />
   <em>Visual Creative QC, CIEDE2000 brand palette verification, prioritized revisions, and interactive follow-up buttons inside Discord.</em>
 </p>
@@ -86,7 +86,7 @@
 - Delivers generated files directly as Discord attachments with size validation and safety guardrails.
 
 <p align="center">
-  <img src="./docs/images/feature-tools-tickets.jpg" alt="Altair Design Ticketing, Autonomous Code File Delivery & AI Image Generation" width="92%" />
+  <img src="./docs/images/altair-tools-tickets.jpg" alt="Altair Design Ticketing, Autonomous Code File Delivery & AI Image Generation" width="92%" />
   <br />
   <em>Automated design ticket threads with role-gated buttons (left) alongside autonomous <code>/kode</code> file attachments and AI image generation (right).</em>
 </p>
@@ -110,14 +110,14 @@
 
 #### Altair Launcher (Admin Control Panel & ConPTY Terminal)
 <p align="center">
-  <img src="./docs/images/feature-altair-launcher.jpg" alt="Altair Launcher Windows Electron Control Panel" width="92%" />
+  <img src="./docs/images/altair-launcher-ui.jpg" alt="Altair Launcher Windows Electron Control Panel" width="92%" />
   <br />
   <em>Manage bot lifecycle, masked API key pools, local RPM/TPM/RPD rate-limit tracking, D2D status, and embedded ConPTY terminal sessions from one desktop dashboard.</em>
 </p>
 
 #### D2D Member Launcher & LAN/Tailscale Hub
 <p align="center">
-  <img src="./docs/images/feature-d2d-client.jpg" alt="D2D Member Launcher with Discord DM OTP & Plane Sync" width="92%" />
+  <img src="./docs/images/altair-d2d-client-ui.jpg" alt="D2D Member Launcher with Discord DM OTP & Plane Sync" width="92%" />
   <br />
   <em>Standalone daily task workspace with Discord DM OTP authentication, strict per-member Plane isolation, Discord Webhook publishing, and automatic OTA updates.</em>
 </p>
